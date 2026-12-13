@@ -5,7 +5,6 @@ on:
     branches:
       - main
     paths:
-      - "src/content/docs/**/*.md"
       - "src/content/docs/**/*.mdx"
       - ".github/workflows/link-check.yml"
   schedule:
@@ -26,8 +25,27 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+
       - name: Check documentation links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --verbose --no-progress './src/content/docs/**/*.md' './src/content/docs/**/*.mdx'
+          # Some official sites block automated requests; FTC returns inconsistent 403/404 responses.
+          args: >-
+            --verbose --no-progress --max-retries 5
+            --root-dir "$(pwd)/dist"
+            --index-files index.html
+            --accept "100..=103,200..=299,403"
+            --exclude 'https://www\.ftc\.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-to-know'
+            "./dist/**/*.html"
           fail: true
