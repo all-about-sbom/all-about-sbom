@@ -34,7 +34,8 @@
     "GUAC",
     "BOMs",
     "Rekor",
-    "PLSBOMs"
+    "PLSBOMs",
+    "ENISA"
   ],
   "ignorePaths": [
     "node_modules/**",
