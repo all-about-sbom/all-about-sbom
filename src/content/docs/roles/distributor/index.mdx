@@ -1,71 +1,89 @@
 ---
-title: "The Distributor's Role"
-description: "A guide for organizations that receive, manage, and redistribute SBOMs from upstream producers to downstream consumers."
+title: "Distribute"
+description: "How an SBOM gets from the person or tool that creates it to the people and tools that use it."
 ---
 
-import { LinkCard, CardGrid, Aside, Steps } from '@astrojs/starlight/components';
-import BrandCard from '../../../../components/BrandCard.astro';
+import { Aside } from '@astrojs/starlight/components';
 
-An SBOM Distributor is an organization that receives SBOMs from upstream producers and redistributes them to downstream consumers. Distributors play a critical role in the SBOM supply chain by ensuring that accurate and trustworthy SBOM data flows from producers to the organizations that need it.
-
-As defined by the [CISA SBOM Sharing Primer](https://www.cisa.gov/sites/default/files/2024-05/SBOM%20Sharing%20Primer.pdf), distributors are intermediaries who may aggregate, transform, or simply pass through SBOM data as part of a broader software distribution process.
-
-## When Does Distribution Apply?
-
-Not every organization needs to act as a distributor. This role is relevant when you:
-
-- **Bundle or integrate** third-party software into your own product and need to pass along upstream SBOMs together with your own.
-- **Operate a platform or marketplace** that hosts software from multiple producers.
-- **Act as a reseller or system integrator** who delivers software on behalf of upstream vendors.
-- **Manage an internal software catalog** within a large enterprise, aggregating SBOMs from various internal teams and external suppliers.
-
-## Key Responsibilities
-
-<CardGrid>
-    <BrandCard title="Integrity Verification" icon="verify">
-        Before redistributing an SBOM, verify its integrity. Check cryptographic signatures or hashes provided by the producer to ensure the SBOM has not been tampered with during transit.
-    </BrandCard>
-    <BrandCard title="Aggregation" icon="merge">
-        When distributing a product that bundles multiple upstream components, aggregate the individual SBOMs into a coherent view. Ensure that dependency relationships between bundled components are accurately represented.
-    </BrandCard>
-    <BrandCard title="Format Transformation" icon="transform">
-        Downstream consumers may require SBOMs in a different format than what was provided by the producer. Distributors may need to convert between SPDX and CycloneDX, or between different serialization formats (JSON, XML) while preserving data fidelity.
-    </BrandCard>
-    <BrandCard title="Access Control" icon="key">
-        Some SBOM data may be sensitive. Distributors must implement appropriate access controls, ensuring that SBOMs are shared only with authorized consumers while meeting contractual and regulatory obligations.
-    </BrandCard>
-</CardGrid>
+An SBOM must reach the people or tools that use it.
+This distribution step is always part of the SBOM lifecycle, whether sharing is internal, such as with a security team, or external, such as with a customer or regulator.
 
 
+The [CISA SBOM Sharing Primer](https://www.cisa.gov/sites/default/files/2024-05/SBOM%20Sharing%20Primer.pdf) formally defines distributors as intermediaries that may pass SBOMs through, combine them, or transform them.
 
-## The Distribution Process
+## Distribute SBOMs
 
-<Steps>
-1. **Receive and Validate**
+Choose a channel based on who needs the SBOM and how updates will be delivered.
+Associate it with the exact product and version, and make it available.
+There are several ways to distribute SBOMs.
+Common ones include:
 
-    Obtain SBOMs from upstream producers alongside the software artifacts they describe. Validate the SBOM's integrity (signatures, hashes) and completeness. Confirm that the SBOM matches the specific version of the software being distributed.
+- **Deliver it with the software:** Include it in a package, container image, installer, or release download.
+- **Along the source code:** Publish it next to the source code or release files.
+- **Push it to an internal tool:** A CI/CD pipeline can upload the SBOM to an analysis tool, using that tool's API.
+- **Offer a customer-facing API:** Let external consumers look up and retrieve the SBOM for a product and version. TEA is one emerging option for this approach.
+- **Through a customer portal:** Make it available only to customers or other approved users.
+- **On request:** Send it by email or another agreed channel when someone asks for it.
 
-2. **Aggregate and Enrich (if needed)**
+For open-source software, publishing the SBOM with the source code or release is often the easiest option. For commercial software, a portal or customer-facing API can provide access to external customers without exposing internal systems.
 
-    If your product bundles multiple upstream components, combine their SBOMs into an assembly that represents the complete product. Add your own metadata where appropriate, such as a top-level component describing your product and its relationship to the bundled components.
+## Distributor Responsibilities
 
-3. **Store and Version**
+The SBOM should be connected to the software it describes.
+Before sharing it, check:
 
-    Maintain an archive of all SBOMs you distribute. Use SBOM repositories or version-controlled storage to ensure you can trace which SBOM was distributed with which software release. This is essential for incident response and audit trails.
+- Does it describe the correct product and version?
+- Where provided or required, has the SBOM Author Signature been verified? CISA's [2026 Minimum Elements](https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom) adds this digital signature to support authenticity and integrity.
+- Is it in a format the recipient can use, such as SPDX or CycloneDX?
+- Is it clear where and how the recipient can get it?
+- Is the file still up to date?
+- If SBOMs were converted or combined, has the result been validated, are component relationships preserved, and are sources and changes documented?
+- Do access controls protect sensitive information without preventing sharing with authorized parties or integration with trusted security tools, as recommended under Distribution and Delivery in the [2026 CISA Minimum Elements](https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom)?
 
-4. **Redistribute**
+Retain the original SBOM when converting or enriching it, and record what changed and where the information came from.
+This helps recipients distinguish the producer's original data from distributor changes.
 
-    Share SBOMs with downstream consumers using the same mechanisms as producers: embedded in the product, published on a website, available via an API, or provided on request. Include any upstream VEX/CSAF documents alongside the SBOM.
-</Steps>
-
-## Handling SBOM Updates
-
-When an upstream producer releases an updated SBOM (due to a new software version or corrections to the SBOM data), distributors must propagate these updates to their downstream consumers. Establish a process to:
-
-- Monitor upstream producers for SBOM updates.
-- Validate and re-aggregate updated SBOMs.
-- Notify downstream consumers of the availability of updated SBOM data.
-
-<Aside type="tip" title="VEX Forwarding">
-Distributors should also forward VEX/CSAF documents from upstream producers to downstream consumers. Since VEX documents are dynamic and change more frequently than SBOMs, consider automating the distribution of VEX updates through APIs or notification systems.
+<Aside type="tip" title="SBOM Extensions">
+SBOMs may be accompanied by additional information, including VEX statements about vulnerability status, CSAF security advisories, or attestations that provide evidence of integrity.
+Consider sharing these information alongside the SBOM.
+See [SBOM Extensions](../sbom_basics/sbom_extensions) for an overview.
 </Aside>
+
+## Updates and Corrections
+
+The [2026 CISA Minimum Elements](https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom) says each software version or update should have an SBOM. New releases, updated dependencies, and newly discovered information or errors should result in a new or revised SBOM; authors should correct errors promptly.
+
+Distributors should monitor producers for updates, validate and version revised SBOMs, then share them with downstream recipients and notify them of changes.
+
+<Aside type="tip" title="Forward VEX and CSAF Advisories">
+VEX statements and CSAF advisories are separate from the SBOM and may change independently.
+Forward producer advisories to downstream recipients, linked to the relevant product and version, and share revisions promptly.
+</Aside>
+
+## Transparency Exchange API
+
+The [Transparency Exchange API (TEA)](https://ecma-international.org/task-groups/tc54-tg1/) is an API specification under development by Ecma TC54-TG1.
+It aims to automate discovery and exchange of product information between supplier and consumer systems.
+
+TEA is an emerging, optional approach. If a recipient does not support it, use another agreed sharing channel listed above.
+
+TEA is a format-agnostic API specification, not an SBOM format or a central repository. It describes how a consumer's tool can find a supplier's TEA service and request files for a product and release.
+These files can include SBOMs, other BOMs, VEX statements, and attestations.
+
+TEA is still in beta and has not yet been assigned an Ecma standard number.
+Check the [OpenAPI specification](https://github.com/CycloneDX/transparency-exchange-api/blob/main/spec/openapi.yaml) and the project's list of [implementations](https://github.com/CycloneDX/transparency-exchange-api/blob/main/doc/tea-implementations.md) for technical details and current support.
+
+### Example: Finding an SBOM With TEA
+
+1. A supplier gives customers a Transparency Exchange Identifier (TEI) for a product, for example on its download page or product documentation.
+2. In a TEA-enabled setup, the consumer's tool uses the TEI to find the supplier's service and request files for a specific product release.
+3. The tool retrieves the matching SBOM and can check later for updated files, instead of relying on manual requests.
+
+### Example: Hosting a TEA Service
+
+Provider support is still evolving while TEA is in beta. Check the [implementation list](https://github.com/CycloneDX/transparency-exchange-api/blob/main/doc/tea-implementations.md) to confirm that a server supports publishing. A typical setup is:
+
+1. Choose a TEA server implementation or build one using the specification, e.g. from the [implementation list](https://github.com/CycloneDX/transparency-exchange-api/blob/main/doc/tea-implementations.md).
+2. Add each product release and its files, such as the SBOM and related advisories, to a versioned collection.
+3. Give each release a TEI and share it with customers. The domain name in the TEI is usually controlled by the vendor. It can be the vendor's website domain or another domain it controls. Publish a discovery document at `https://<domain-in-the-TEI>/.well-known/tea`. It tells consumer tools where to find the TEA API, which may be hosted on a different server.
+4. Protect sensitive information with appropriate access controls, but allow authorized recipients and their trusted tools to access the SBOMs. Update the collection when the product or its files change.
