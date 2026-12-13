@@ -171,32 +171,45 @@ Resources on software provenance, build integrity, and artifact verification.
 
 ## Beyond Software SBOMs
 
-Inventories for hardware, cloud services, machine-learning models, and cryptographic assets.
+Inventories for hardware, cloud services, machine-learning models, and cryptographic assets. SPDX and CycloneDX can both represent these BOM types; the cards link to relevant specifications and guidance.
 
 <details class="references-section" open>
 <summary><span class="references-section-hide">Hide Section</span><span class="references-section-show">Show Section</span></summary>
 
-<div class="references-link-grid">
-    <section class="references-link-panel">
-        <h3><img src="/brand/icons/supplier.svg" alt="" width="32" height="32" />Hardware, Services, and AI</h3>
-        <p>These BOMs describe hardware components, cloud services, and machine-learning models.</p>
+<CardGrid>
+    <BrandCard title="HBOM" icon="supplier">
+        <p>Hardware bills of materials list a product's physical and logical components, including integrated circuits, boards, firmware, and embedded software.</p>
         <ul class="references-resource-list">
+            <li><a href="https://spdx.github.io/spdx-spec/v3.0/" target="_blank" rel="noopener noreferrer">SPDX 3.0 Specification</a></li>
+            <li><a href="https://cyclonedx.org/specification/overview/" target="_blank" rel="noopener noreferrer">CycloneDX 1.7 Specification</a></li>
             <li><span id="ref-hbom" /><a href="https://www.cisa.gov/resources-tools/resources/hardware-bill-materials-hbom-framework-supply-chain-risk-management" target="_blank" rel="noopener noreferrer">CISA HBOM Framework</a></li>
-            <li><span id="ref-cdx-saas" /><a href="https://cyclonedx.org/capabilities/saasbom/" target="_blank" rel="noopener noreferrer">SaaSBOM</a></li>
-            <li><span id="ref-cdx-aiml" /><a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener noreferrer">ML-BOM</a></li>
         </ul>
-    </section>
-    <section class="references-link-panel">
-        <h3><img src="/brand/icons/key.svg" alt="" width="32" height="32" />Cryptographic Inventory</h3>
-        <p>CBOM guidance and standards support cryptographic inventory and post-quantum migration.</p>
+    </BrandCard>
+    <BrandCard title="SaaSBOM" icon="website">
+        <p>A SaaSBOM describes the external services, APIs, and third-party components a SaaS platform depends on at runtime.</p>
         <ul class="references-resource-list">
+            <li><a href="https://spdx.github.io/spdx-spec/v3.0/" target="_blank" rel="noopener noreferrer">SPDX 3.0 Service Profile</a></li>
+            <li><span id="ref-cdx-saas" /><a href="https://cyclonedx.org/capabilities/saasbom/" target="_blank" rel="noopener noreferrer">CycloneDX SaaSBOM Guidance</a></li>
+        </ul>
+    </BrandCard>
+    <BrandCard title="AI/ML-BOM" icon="tooling">
+        <p>An AI/ML-BOM captures system components such as models, training data, preprocessing pipelines, dependencies, and serving infrastructure.</p>
+        <ul class="references-resource-list">
+            <li><a href="https://spdx.github.io/spdx-spec/v3.0/" target="_blank" rel="noopener noreferrer">SPDX 3.0 AI Profile</a></li>
+            <li><span id="ref-cdx-aiml" /><a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener noreferrer">CycloneDX ML-BOM Guidance</a></li>
+        </ul>
+    </BrandCard>
+    <BrandCard title="CBOM" icon="key">
+        <p>A cryptographic bill of materials catalogs the algorithms, protocols, and key lengths used across a software or hardware system.</p>
+        <ul class="references-resource-list">
+            <li><a href="https://spdx.github.io/spdx-spec/v3.0/" target="_blank" rel="noopener noreferrer">SPDX 3.0 Specification</a></li>
             <li><span id="ref-cdx-cbom" /><a href="https://cyclonedx.org/capabilities/cbom/" target="_blank" rel="noopener noreferrer">CycloneDX CBOM Guidance</a></li>
             <li><span id="ref-nist-pqc" /><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">NIST Post-Quantum Cryptography</a></li>
             <li><span id="ref-fips-140-3" /><a href="https://csrc.nist.gov/pubs/fips/140-3/final" target="_blank" rel="noopener noreferrer">NIST FIPS 140-3</a></li>
             <li><span id="ref-nsa-pqc" /><a href="https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/" target="_blank" rel="noopener noreferrer">NSA Resources</a></li>
         </ul>
-    </section>
-</div>
+    </BrandCard>
+</CardGrid>
 
 </details>
 
