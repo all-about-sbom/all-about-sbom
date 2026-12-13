@@ -997,6 +997,59 @@ body[data-mobile-nav-expanded] {
   font-size: 1.5rem;
 }
 
+.references-overview {
+  margin: 1.5rem 0 2.5rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--sl-color-gray-5);
+  border-inline-start: 4px solid var(--brand-highlight);
+  border-radius: var(--card-radius);
+  background: color-mix(in srgb, var(--sl-color-accent-low) 35%, var(--sl-color-bg));
+}
+
+.references-overview > p {
+  max-width: 62rem;
+  margin: 0 0 1.25rem;
+  line-height: 1.6;
+}
+
+.references-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.references-nav-label {
+  margin-inline-end: 0.25rem;
+  color: var(--sl-color-gray-2);
+  font-size: 0.875rem;
+}
+
+.references-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999px;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.references-nav a:is(:hover, :focus-visible) {
+  border-color: var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-text-accent);
+}
+
+.references-nav a:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 2px;
+}
+
 /* ==========================================================
    CONTENT COMPONENTS
    ========================================================== */
