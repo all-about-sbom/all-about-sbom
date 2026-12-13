@@ -40,7 +40,8 @@ Before sharing it, check:
 - If SBOMs were converted or combined, has the result been validated, are component relationships preserved, and are sources and changes documented?
 - Do access controls protect sensitive information without preventing sharing with authorized parties or integration with trusted security tools, as recommended under Distribution and Delivery in the [2026 CISA Minimum Elements](https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom)?
 
-Retain the original SBOM when converting or enriching it, and identify distributor-added changes. This preserves provenance and helps recipients distinguish original data from distributor changes.
+Retain the original SBOM when converting or enriching it, and record what changed and where the information came from.
+This helps recipients distinguish the producer's original data from distributor changes.
 
 <Aside type="tip" title="SBOM Extensions">
 SBOMs may be accompanied by additional information, including VEX statements about vulnerability status, CSAF security advisories, or attestations that provide evidence of integrity.
@@ -84,5 +85,5 @@ Provider support is still evolving while TEA is in beta. Check the [implementati
 
 1. Choose a TEA server implementation or build one using the specification, e.g. from the [implementation list](https://github.com/CycloneDX/transparency-exchange-api/blob/main/doc/tea-implementations.md).
 2. Add each product release and its files, such as the SBOM and related advisories, to a versioned collection.
-3. Give each release a TEI and configure `/.well-known/tea` at its domain so consumer tools can discover the API. Share the TEI with customers.
+3. Give each release a TEI and share it with customers. The domain name in the TEI is usually controlled by the vendor. It can be the vendor's website domain or another domain it controls. Publish a discovery document at `https://<domain-in-the-TEI>/.well-known/tea`. It tells consumer tools where to find the TEA API, which may be hosted on a different server.
 4. Protect sensitive information with appropriate access controls, but allow authorized recipients and their trusted tools to access the SBOMs. Update the collection when the product or its files change.
