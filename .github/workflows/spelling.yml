@@ -15,12 +15,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Check documentation spelling
-        uses: streetsidesoftware/cspell-action@v9.2.0
+        uses: streetsidesoftware/cspell-action@v10.0.0
         with:
           files: |
             src/content/docs/**/*.md
