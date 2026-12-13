@@ -23,7 +23,7 @@ A VEX statement is a machine-readable assertion that answers the question: *for 
 - **`fixed`** — the vulnerability existed in a prior version and has been resolved in this one.
 - **`under_investigation`** — the producer is actively assessing the vulnerability's applicability and will update the statement.
 
-### Three implementations, one concept
+### Three Implementations, One Concept
 
 VEX exists in three interoperable but syntactically distinct implementations today.
 
@@ -35,7 +35,7 @@ VEX exists in three interoperable but syntactically distinct implementations tod
 
 All three carry the same conceptual payload. They differ in syntax, how tightly they bind to an SBOM document, and what distribution infrastructure surrounds them. Tools should aim to consume all three; producers should issue VEX in the format most natural to their SBOM workflow.
 
-### VEX across roles
+### VEX Across Roles
 
 **Producers** should generate VEX statements for high-profile CVEs affecting components in their shipped software, particularly when the `not_affected` justification is non-obvious. A VEX statement that correctly marks a component as `not_affected` with a clear justification saves support hours and builds customer trust. Automating VEX generation from the build pipeline — triggered by new CVE disclosures against known components — is the direction the industry is moving.
 
@@ -63,7 +63,7 @@ A VDR is a producer-issued document listing the known vulnerabilities affecting 
 
 CycloneDX defines VDR as a first-class artifact type. [NIST SP 800-161r1](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final) (Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations) references VDRs as a component of supplier transparency. In practice, a VDR tends to serve as the human-readable narrative companion to the machine-readable SBOM and VEX — it explains the broader vulnerability posture of a product in a way that security and compliance reviewers can read directly without tooling.
 
-### VDR across roles
+### VDR Across Roles
 
 **Producers** maintain VDRs as part of ongoing product security documentation. They are particularly valuable for products with long support lifetimes — medical devices, industrial control systems, embedded firmware — where accumulated vulnerability history needs to be accessible across multiple years. A VDR updated at each release and kept alongside the SBOM in a distribution channel is a meaningful disclosure artifact.
 
@@ -79,7 +79,7 @@ VDR is a structured vulnerability disclosure document that tells consumers which
 
 ---
 
-## Attestations and provenance
+## Attestations and Provenance
 
 An SBOM becomes significantly more credible when it can be cryptographically tied to a specific build, signed by the producer, and independently verified. Three complementary frameworks provide this infrastructure.
 
@@ -110,7 +110,7 @@ SLSA provenance can accompany an SBOM as evidence of how the SBOM was generated.
 
 [CycloneDX Attestations (CDXA)](https://cyclonedx.org/capabilities/attestations/), introduced in CycloneDX 1.5, provide a structured way to capture compliance claims, evidence references, and conformance assessments alongside an SBOM. A CDXA document can assert conformance to a standard (e.g., "this product was built in accordance with NIST SSDF PW.4"), reference the evidence supporting that assertion, and bind the entire package to the SBOM it accompanies.
 
-### Attestations across roles
+### Attestations Across Roles
 
 **Producers** should integrate Sigstore signing into their CI/CD pipeline as a baseline practice. Generating SLSA provenance is increasingly expected for open source projects and is becoming a procurement signal for enterprise buyers. Publishing attestation documents alongside SBOMs establishes verifiable provenance for the entire artifact set.
 
