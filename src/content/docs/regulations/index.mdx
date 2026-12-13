@@ -13,29 +13,39 @@ This overview is for general information and education only. It is not legal, re
 
 The excerpts below are quoted from the linked documents. Some excerpts explicitly mention an SBOM; others concern related security or supply-chain duties and do not themselves create an SBOM-specific requirement. Ellipses indicate omitted text.
 
-## Rules with explicit SBOM wording
+## Sector-specific and market-facing U.S. rules
+
+<div class="regulation-table">
+
+| Instrument | What it says about SBOMs |
+| --- | --- |
+| [FTC Safeguards Rule](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314) | "Requiring your service providers by contract to implement and maintain such safeguards;" — 16 CFR 314.4(f)(2). |
+| [HIPAA Security Rule](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308) | "Conduct an accurate and thorough assessment of the potential risks and vulnerabilities to the confidentiality, integrity, and availability of electronic protected health information held by the covered entity or business associate." — 45 CFR 164.308(a)(1)(ii)(A). |
+| [PCI DSS v4.0.1](https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf) | "An inventory of bespoke and custom software, and third-party software components incorporated into bespoke and custom software is maintained to facilitate vulnerability and patch management." — Requirement 6.3.2. |
+| [SEC cybersecurity disclosure rules](https://www.sec.gov/rules/final/2023/33-11216.pdf) | "Describe the registrant’s processes, if any, for assessing, identifying, and managing material risks from cybersecurity threats in sufficient detail for a reasonable investor to understand those processes." — Item 106(b). |
+
+</div>
+
+## EU rules
+
+<div class="regulation-table">
+
+| Instrument | What it says about SBOMs |
+| --- | --- |
+| [EU Cyber Resilience Act (Regulation (EU) 2024/2847)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj) | "identify and document vulnerabilities and components contained in products with digital elements, including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;" — Annex I, Part II, point 1. |
+| [NIS2 Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) | "supply chain security, including security-related aspects concerning the relationships between each entity and its direct suppliers or service providers;" — Article 21(2)(d). |
+| [DORA (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) | "Financial entities shall maintain and update at entity level, and at sub-consolidated and consolidated levels, a register of information in relation to all contractual arrangements on the use of ICT services provided by ICT third-party service providers." — Article 28(3). |
+
+</div>
+
+## U.S. federal law and policy
 
 <div class="regulation-table">
 
 | Instrument | What it says about SBOMs |
 | --- | --- |
 | [U.S. FD&C Act, section 524B](https://www.congress.gov/117/bills/hr2617/BILLS-117hr2617enr.pdf) | "provide to the Secretary a software bill of materials, including commercial, open-source, and off-the-shelf software components;" — section 524B(b)(3). |
-| [EU Cyber Resilience Act (Regulation (EU) 2024/2847)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj) | "identify and document vulnerabilities and components contained in products with digital elements, including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;" — Annex I, Part II, point 1. |
-
-</div>
-
-## Related rules without explicit SBOM wording
-
-<div class="regulation-table">
-
-| Instrument | What it says about SBOMs |
-| --- | --- |
-| [NIS2 Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) | "supply chain security, including security-related aspects concerning the relationships between each entity and its direct suppliers or service providers;" — Article 21(2)(d). |
-| [DORA (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) | "Financial entities shall maintain and update at entity level, and at sub-consolidated and consolidated levels, a register of information in relation to all contractual arrangements on the use of ICT services provided by ICT third-party service providers." — Article 28(3). |
-| [FTC Safeguards Rule](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314) | "Requiring your service providers by contract to implement and maintain such safeguards;" — 16 CFR 314.4(f)(2). |
-| [HIPAA Security Rule](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308) | "Conduct an accurate and thorough assessment of the potential risks and vulnerabilities to the confidentiality, integrity, and availability of electronic protected health information held by the covered entity or business associate." — 45 CFR 164.308(a)(1)(ii)(A). |
-| [PCI DSS v4.0.1](https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf) | "An inventory of bespoke and custom software, and third-party software components incorporated into bespoke and custom software is maintained to facilitate vulnerability and patch management." — Requirement 6.3.2. |
-| [SEC cybersecurity disclosure rules](https://www.sec.gov/rules/final/2023/33-11216.pdf) | "Describe the registrant’s processes, if any, for assessing, identifying, and managing material risks from cybersecurity threats in sufficient detail for a reasonable investor to understand those processes." — Item 106(b). |
+| [Executive Order 14028](https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity) | "providing a purchaser a Software Bill of Materials (SBOM) for each product directly or by publishing it on a public website;" — section 4(e)(vii). |
 
 </div>
 
@@ -44,6 +54,8 @@ The excerpts below are quoted from the linked documents. Some excerpts explicitl
 - **PCI DSS:** Requirement 6.3.2's future-dated period ended on **31 March 2025**; it is now required for applicable PCI DSS assessments. See PCI SSC's [guidance on future-dated requirements](https://www.pcisecuritystandards.org/faqs/1564/).
 - **HIPAA:** The quotation above is from the current Security Rule. HHS's separate [proposed Security Rule update](https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information) is not final and should not be read as an effective requirement.
 - **SEC:** The quotation above is from the 2023 final rule. The rule remains in effect while under review; the review has not replaced the provision quoted above.
+- **Germany / NIS2:** Germany's [NIS-2-Umsetzungsgesetz](https://www.recht.bund.de/bgbl/1/2025/301/VO.html), which implements the NIS2 Directive in national law, entered into force on **6 December 2025**. See the [BSI announcement](https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2025/251205_NIS-2-Umsetzungsgesetz_in_Kraft.html).
+- **Federal software attestations:** OMB [Memorandum M-26-05](https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf), issued on **23 January 2026**, rescinded OMB memoranda M-22-18 and M-23-16, which implemented the EO 14028 software attestation process. This rescinded those OMB memoranda, not EO 14028 itself; do not present their attestation process as a current requirement.
 
 ## Standards and frameworks
 
