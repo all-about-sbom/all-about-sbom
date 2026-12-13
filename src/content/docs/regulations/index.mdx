@@ -1,22 +1,70 @@
 ---
 title: "Regulations and Frameworks"
-description: "Overview of Regulatory Requirements and Frameworks."
+description: "An overview of regulations, standards, and frameworks that shape SBOM practices."
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 
-The table below maps common regulatory and insurance frameworks to their requirements relevant to SBOM practice and describes how SBOM receiving supports compliance. Organizations subject to these frameworks should treat SBOM program development as a direct compliance activity, not merely a security enhancement.
+There is no single, general-purpose SBOM law. Requirements depend on the product, the organization's role in the supply chain, its sector, and the markets where it operates.
 
-| Framework | Who it covers | What it requires relevant to SBOM | How SBOM receiving supports compliance |
-|---|---|---|---|
-| **[FTC Safeguards Rule (GLBA)](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know)**<sup><a href="/references#ref-ftc-safeguards">[29]</a></sup> | Financial institutions including auto dealers, tax preparers, mortgage brokers | Written information security program; service provider oversight requiring contracts with appropriate safeguards | Received SBOMs document the component composition of vendor software; SBOM-informed contracts establish enforceable transparency requirements |
-| **[HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html)**<sup><a href="/references#ref-hipaa-security">[30]</a></sup> | Covered entities and business associates handling PHI | Risk analysis; technical safeguards; business associate agreements | Received SBOMs support risk analysis for software handling PHI; BAAs can specify SBOM delivery as a vendor obligation |
-| **[FDA Section 524B](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions)**<sup><a href="/references#ref-fda-cyber">[5]</a></sup> | Manufacturers of "cyber devices" submitted for premarket clearance/approval | SBOM in premarket submission; post-market vulnerability monitoring | Direct SBOM mandate; component supplier SBOMs are required inputs to a compliant premarket submission |
-| **[PCI DSS v4.0](https://www.pcisecuritystandards.org/document_library/)**<sup><a href="/references#ref-pci-dss">[31]</a></sup> | Any entity storing, processing, or transmitting cardholder data | Req. 6.3: security of externally developed software; Req. 12.8: third-party service provider management | Received SBOMs provide the component-level visibility required for externally developed software security assessment |
-| **[NIST CSF 2.0](https://www.nist.gov/cyberframework)**<sup><a href="/references#ref-nist-csf">[32]</a></sup> | Voluntary, but referenced by many regulations and insurers | "Identify" function: asset management, risk assessment; "Respond": incident response | Received SBOMs operationalize software asset management within the Identify function and accelerate incident response |
-| **[CIS Controls v8 IG1](https://www.cisecurity.org/controls/v8)**<sup><a href="/references#ref-cis-controls">[33]</a></sup> | Baseline controls appropriate for small organizations | Control 2: Inventory and control of software assets; Control 16: Application security practices | Received SBOMs provide component-level detail supporting software asset inventory requirements |
-| **[SEC Cybersecurity Rules](https://www.sec.gov/rules/final/2023/33-11216.pdf)**<sup><a href="/references#ref-sec-cyber-rules">[34]</a></sup> | Public companies | Annual disclosure of cybersecurity risk management; material incident disclosure | Received SBOMs support documented vendor software risk management and improve the accuracy and speed of material incident scoping |
-| **EU Cyber Resilience Act**<sup><a href="/references#ref-cra">[6]</a></sup> | Manufacturers placing products with digital elements on the EU market | SBOM obligation for products in scope; vulnerability reporting; 10-year retention | Component supplier SBOMs are required inputs to a compliant product SBOM; receiving capability is a prerequisite |
-| **Cyber insurance** | Any insured organization | Questionnaires increasingly cover software inventory practices, vendor risk management, and incident response | SBOM records from vendors document software component transparency; SBOM-aware vendor contracts and VEX monitoring directly address common questionnaire categories |
+<Aside type="caution" title="Important disclaimer">
+This overview is for general information and education only. It is not legal, regulatory, compliance, or professional advice, and it may not be complete, current, or accurate. Requirements vary by jurisdiction, organization, product, and date. Check the official sources and consult qualified legal or compliance professionals before making compliance decisions.
+</Aside>
 
+The excerpts below are quoted from the linked documents. Some excerpts explicitly mention an SBOM; others concern related security or supply-chain duties and do not themselves create an SBOM-specific requirement. Ellipses indicate omitted text.
 
-As of: September 12, 2026
+## Rules with explicit SBOM wording
+
+<div class="regulation-table">
+
+| Instrument | What it says about SBOMs |
+| --- | --- |
+| [U.S. FD&C Act, section 524B](https://www.congress.gov/117/bills/hr2617/BILLS-117hr2617enr.pdf) | "provide to the Secretary a software bill of materials, including commercial, open-source, and off-the-shelf software components;" — section 524B(b)(3). |
+| [EU Cyber Resilience Act (Regulation (EU) 2024/2847)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj) | "identify and document vulnerabilities and components contained in products with digital elements, including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;" — Annex I, Part II, point 1. |
+
+</div>
+
+## Related rules without explicit SBOM wording
+
+<div class="regulation-table">
+
+| Instrument | What it says about SBOMs |
+| --- | --- |
+| [NIS2 Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) | "supply chain security, including security-related aspects concerning the relationships between each entity and its direct suppliers or service providers;" — Article 21(2)(d). |
+| [DORA (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) | "Financial entities shall maintain and update at entity level, and at sub-consolidated and consolidated levels, a register of information in relation to all contractual arrangements on the use of ICT services provided by ICT third-party service providers." — Article 28(3). |
+| [FTC Safeguards Rule](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314) | "Requiring your service providers by contract to implement and maintain such safeguards;" — 16 CFR 314.4(f)(2). |
+| [HIPAA Security Rule](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308) | "Conduct an accurate and thorough assessment of the potential risks and vulnerabilities to the confidentiality, integrity, and availability of electronic protected health information held by the covered entity or business associate." — 45 CFR 164.308(a)(1)(ii)(A). |
+| [PCI DSS v4.0](https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf) | "An inventory of bespoke and custom software, and third-party software components incorporated into bespoke and custom software is maintained to facilitate vulnerability and patch management." — Requirement 6.3.2. |
+| [SEC cybersecurity disclosure rules](https://www.sec.gov/rules/final/2023/33-11216.pdf) | "Describe the registrant’s processes, if any, for assessing, identifying, and managing material risks from cybersecurity threats in sufficient detail for a reasonable investor to understand those processes." — Item 106(b). |
+
+</div>
+
+## Standards and frameworks
+
+These frameworks and standards are not automatically laws. Their effect depends on whether they are adopted by regulation, procurement terms, certification criteria, or contracts.
+
+<div class="regulation-table">
+
+| Instrument | What it says about SBOMs |
+| --- | --- |
+| [NIST Secure Software Development Framework (SSDF), SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final) | "Collect, safeguard, maintain, and share provenance data for all components of each software release (e.g., in a software bill of materials [SBOM])." — PS.3.2. |
+| [NIST Cybersecurity Framework (CSF) 2.0](https://csrc.nist.gov/Projects/cybersecurity-framework/Filters#/csf/filters) | "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties." — GV.SC-05.<br /><br /> "Contractually require suppliers to provide and maintain a current component inventory (e.g., software or hardware bill of materials) for critical products." — GV.SC-05, Example Implementation 7. |
+</div>
+
+## Contracts and market practices
+
+Cyber insurance questionnaires and procurement contracts vary by insurer and purchaser.
+There is no single standard text to quote.
+Check the policy, questionnaire, or contract that applies to you for any software-inventory, supplier-risk, or SBOM terms.
+
+## How to use this overview
+
+Use the quotations to locate relevant provisions, then check the full document and its applicability to your role, product, market, and sector. Requirements may also be affected by national implementation, regulator guidance, and contractual terms.
+
+An SBOM is useful for inventory and impact analysis, but it does not by itself establish that software is secure or that an organization is compliant.
+
+<Aside type="tip" title="Further reading">
+The [Cybeats regulations overview](https://www.cybeats.com/regulations) can help discover additional regulations and initiatives. It is a commercial secondary source, not an authority; verify details against official sources.
+</Aside>
+
+*Reviewed 13 December 2026. Applicability, implementing rules, and guidance can change; confirm current requirements with the relevant authorities.*

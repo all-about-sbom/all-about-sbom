@@ -1028,6 +1028,159 @@ body[data-mobile-nav-expanded] {
   font-size: 0.9375rem;
 }
 
+.regulation-table {
+  margin: 1.25rem 0 2rem;
+  overflow-x: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+  background: var(--sl-color-gray-6);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  scrollbar-color: var(--sl-color-gray-4) var(--sl-color-gray-6);
+}
+
+.regulation-table table {
+  width: 100%;
+  min-width: 40rem;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.regulation-table th,
+.regulation-table td {
+  padding: 1rem 1.15rem;
+  vertical-align: top;
+}
+
+.regulation-table th {
+  background: var(--header-bg);
+  color: var(--header-fg);
+  border-bottom: 2px solid var(--sl-color-accent);
+  text-align: left;
+}
+
+.regulation-table th:first-child,
+.regulation-table td:first-child {
+  width: 15rem;
+  min-width: 12rem;
+}
+
+.regulation-table td {
+  border-bottom: 1px solid var(--sl-color-gray-5);
+}
+
+.regulation-table td:first-child {
+  font-weight: 600;
+}
+
+.regulation-table td:last-child {
+  border-inline-start: 3px solid var(--sl-color-accent);
+}
+
+.regulation-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--sl-color-accent) 5%, var(--sl-color-gray-6));
+}
+
+.regulation-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--sl-color-accent) 10%, var(--sl-color-gray-6));
+}
+
+.regulation-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.regulation-table td a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 40rem) {
+  .regulation-table {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .regulation-table table,
+  .regulation-table tbody,
+  .regulation-table tr,
+  .regulation-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .regulation-table table {
+    table-layout: auto;
+  }
+
+  .regulation-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .regulation-table tbody {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .regulation-table tr {
+    overflow: hidden;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 12px;
+    background: var(--sl-color-gray-6);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .regulation-table th:first-child,
+  .regulation-table td:first-child {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .regulation-table td {
+    padding: 1rem 1.1rem;
+    border: 0;
+    background: transparent !important;
+  }
+
+  .regulation-table td:first-child {
+    border-bottom: 2px solid var(--sl-color-accent);
+    background: var(--header-bg) !important;
+    color: var(--header-fg);
+  }
+
+  .regulation-table td:first-child a {
+    color: var(--header-fg);
+  }
+
+  .regulation-table td:last-child {
+    border-inline-start: 0;
+  }
+
+  .regulation-table td:last-child::before {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--sl-color-accent);
+    content: 'VERBATIM EXCERPT';
+    font-family: var(--font-nav);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.075em;
+  }
+}
+
 .sl-markdown-content th {
   font-family: var(--font-display);
   font-weight: 600;
