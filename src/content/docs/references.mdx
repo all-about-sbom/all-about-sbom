@@ -8,92 +8,115 @@ import BrandCard from '../../components/BrandCard.astro';
 
 <div class="references-overview">
     <p>This page brings together SBOM standards, guides, frameworks, and tools. Use the sections below to find resources by topic.</p>
-    <nav class="references-nav" aria-label="Browse reference sections">
-        <strong class="references-nav-label">Jump to</strong>
-        <a href="#start-here">Start here</a>
-        <a href="#standards-and-formats">Standards &amp; formats</a>
-        <a href="#practical-guides">Practical guides</a>
-        <a href="#trust-and-supply-chain-security">Trust &amp; security</a>
-        <a href="#beyond-software-sboms">Beyond software</a>
+    <nav class="references-nav" aria-label="Browse Reference Sections">
+        <strong class="references-nav-label">Jump To</strong>
+        <a href="#start-here">Start Here</a>
+        <a href="#standards-and-formats">Standards &amp; Formats</a>
+        <a href="#practical-guides">Practical Guides</a>
+        <a href="#trust-and-supply-chain-security">Trust &amp; Security</a>
+        <a href="#beyond-software-sboms">Beyond Software</a>
         <a href="#regulations-and-sector-guidance">Regulations</a>
     </nav>
 </div>
 
-## Start here
+## Start Here
+
+An introduction to SBOMs and government guidance for getting started.
+
+<details class="references-section" open>
+<summary><span class="references-section-hide">Hide Section</span><span class="references-section-show">Show Section</span></summary>
 
 <CardGrid>
-    <BrandCard title="SBOM basics" icon="basics">
-        This introduction covers SBOM concepts, formats, lifecycle, and use cases.
-        <a href="/sbom_basics">Read the introduction</a>
+    <BrandCard title="SBOM Basics" icon="basics">
+        <p>This introduction covers SBOM concepts, formats, lifecycle, and use cases.</p>
+        <ul class="references-resource-list">
+            <li><a href="/sbom_basics">Read the Introduction</a></li>
+        </ul>
     </BrandCard>
-    <BrandCard title="Government SBOM guidance" icon="government">
-        Government agencies publish guidance on SBOMs and software supply chain security.
-        <a href="https://www.cisa.gov/sbom" target="_blank" rel="noopener noreferrer">CISA resources</a> ·
-        <a href="https://www.ntia.gov/SBOM" target="_blank" rel="noopener noreferrer">NTIA resources</a> ·
-        <a href="https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf" target="_blank" rel="noopener noreferrer">NTIA Minimum Elements (2021)</a> ·
-        <a href="https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf" target="_blank" rel="noopener noreferrer">BSI TR-03183-2</a> ·
-        <a href="https://www.enisa.europa.eu/publications/good-practices-for-supply-chain-cybersecurity" target="_blank" rel="noopener noreferrer">ENISA Good Practices for Supply Chain Cybersecurity (2023)</a>
+    <BrandCard title="Government SBOM Guidance" icon="government">
+        <p>Government agencies publish guidance on SBOMs and software supply chain security.</p>
+        <ul class="references-resource-list">
+            <li><a href="https://www.cisa.gov/sbom" target="_blank" rel="noopener noreferrer">CISA Resources</a></li>
+            <li><a href="https://www.ntia.gov/SBOM" target="_blank" rel="noopener noreferrer">NTIA Resources</a></li>
+            <li><a href="https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf" target="_blank" rel="noopener noreferrer">NTIA Minimum Elements (2021)</a></li>
+            <li><a href="https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf" target="_blank" rel="noopener noreferrer">BSI TR-03183-2</a></li>
+            <li><a href="https://www.enisa.europa.eu/publications/good-practices-for-supply-chain-cybersecurity" target="_blank" rel="noopener noreferrer">ENISA Good Practices for Supply Chain Cybersecurity (2023)</a></li>
+        </ul>
     </BrandCard>
 </CardGrid>
 
-<Aside type="tip" title="Learning path">
-Start with the SBOM basics, compare [SPDX and CycloneDX](#standards-and-formats), then read about [producing, distributing, and consuming SBOMs](/roles).
+<Aside type="tip" title="Learning Path">
+Start with SBOM Basics, compare [SPDX and CycloneDX](#standards-and-formats), then read about [Producing, Distributing, and Consuming SBOMs](/roles).
 </Aside>
 
-## Standards and formats
+</details>
 
-SPDX and CycloneDX are the main SBOM formats. The related resources cover component identifiers, vulnerability reporting, and SBOM exchange.
+## Standards and Formats
+
+SPDX and CycloneDX are the main SBOM formats, with related resources on identifiers, vulnerability reporting, and SBOM exchange.
+
+<details class="references-section" open>
+<summary><span class="references-section-hide">Hide Section</span><span class="references-section-show">Show Section</span></summary>
 
 <CardGrid>
     <BrandCard title="SPDX" icon="standard">
         <span id="ref-spdx-3" />
-        SPDX is an open standard for describing software packages, licenses, components, relationships, and provenance. Version 3.0 includes profiles for Security, AI, Dataset, and Build.
-        <a href="https://spdx.dev/" target="_blank" rel="noopener noreferrer">Visit SPDX</a> ·
-        <a href="https://spdx.github.io/spdx-spec/v3.0/" target="_blank" rel="noopener noreferrer">SPDX 3.0 specification</a> ·
-        <a href="https://www.iso.org/standard/93810.html" target="_blank" rel="noopener noreferrer">ISO/IEC 5962:2026</a>
+        <p>SPDX is an open standard for describing software packages, licenses, components, relationships, and provenance. Version 3.0 includes profiles for Security, AI, Dataset, and Build.</p>
+        <ul class="references-resource-list">
+            <li><a href="https://spdx.dev/" target="_blank" rel="noopener noreferrer">Visit SPDX</a></li>
+            <li><a href="https://spdx.github.io/spdx-spec/v3.0/" target="_blank" rel="noopener noreferrer">SPDX 3.0 Specification</a></li>
+            <li><a href="https://www.iso.org/standard/93810.html" target="_blank" rel="noopener noreferrer">ISO/IEC 5962:2026</a></li>
+        </ul>
     </BrandCard>
     <BrandCard title="CycloneDX" icon="standard">
         <span id="ref-cdx-1-7" />
-        CycloneDX is an SBOM standard for software supply chain security. It supports software, hardware, services, AI, and cryptography.
-        <a href="https://cyclonedx.org/" target="_blank" rel="noopener noreferrer">Visit CycloneDX</a> ·
-        <a href="https://cyclonedx.org/specification/overview/" target="_blank" rel="noopener noreferrer">CycloneDX 1.7 specification</a> ·
-        <a href="https://ecma-international.org/publications-and-standards/standards/ecma-424/" target="_blank" rel="noopener noreferrer">ECMA-424</a>
+        <p>CycloneDX is an SBOM standard for software supply chain security. It supports software, hardware, services, AI, and cryptography.</p>
+        <ul class="references-resource-list">
+            <li><a href="https://cyclonedx.org/" target="_blank" rel="noopener noreferrer">Visit CycloneDX</a></li>
+            <li><a href="https://cyclonedx.org/specification/overview/" target="_blank" rel="noopener noreferrer">CycloneDX 1.7 Specification</a></li>
+            <li><a href="https://ecma-international.org/publications-and-standards/standards/ecma-424/" target="_blank" rel="noopener noreferrer">ECMA-424</a></li>
+        </ul>
     </BrandCard>
 </CardGrid>
 
 <div class="references-link-grid">
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/graph.svg" alt="" width="32" height="32" />Component identifiers</h3>
+        <h3><img src="/brand/icons/graph.svg" alt="" width="32" height="32" />Component Identifiers</h3>
         <p>PURL, CPE, and SWID help identify software packages, products, and installations.</p>
         <ul class="references-resource-list">
-            <li><span id="ref-purl" /><a href="https://github.com/package-url/purl-spec" target="_blank" rel="noopener noreferrer">Package URL specification</a></li>
+            <li><span id="ref-purl" /><a href="https://github.com/package-url/purl-spec" target="_blank" rel="noopener noreferrer">Package URL Specification</a></li>
             <li><span id="ref-cpe" /><a href="https://nvd.nist.gov/products/cpe" target="_blank" rel="noopener noreferrer">NIST CPE</a></li>
-            <li><span id="ref-swid" /><a href="https://csrc.nist.gov/projects/software-identification-swid" target="_blank" rel="noopener noreferrer">NIST SWID guidance</a></li>
+            <li><span id="ref-swid" /><a href="https://csrc.nist.gov/projects/software-identification-swid" target="_blank" rel="noopener noreferrer">NIST SWID Guidance</a></li>
         </ul>
     </section>
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/security.svg" alt="" width="32" height="32" />Vulnerability and exchange formats</h3>
+        <h3><img src="/brand/icons/security.svg" alt="" width="32" height="32" />Vulnerability and Exchange Formats</h3>
         <p>These resources cover machine-readable vulnerability information and the exchange of SBOM data.</p>
         <ul class="references-resource-list">
-            <li><span id="ref-csaf" /><a href="https://oasis-open.github.io/csaf-documentation/" target="_blank" rel="noopener noreferrer">CSAF documentation</a></li>
-            <li><a href="https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html" target="_blank" rel="noopener noreferrer">CSAF 2.0 specification</a></li>
+            <li><span id="ref-csaf" /><a href="https://oasis-open.github.io/csaf-documentation/" target="_blank" rel="noopener noreferrer">CSAF Documentation</a></li>
+            <li><a href="https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html" target="_blank" rel="noopener noreferrer">CSAF 2.0 Specification</a></li>
             <li><span id="ref-cdx-vex" /><a href="https://cyclonedx.org/capabilities/vex/" target="_blank" rel="noopener noreferrer">CycloneDX VEX</a></li>
             <li><span id="ref-openvex" /><a href="https://github.com/openvex/spec" target="_blank" rel="noopener noreferrer">OpenVEX</a></li>
-            <li><span id="ref-cisa-vex" /><a href="https://www.cisa.gov/resources-tools/resources/minimum-requirements-vulnerability-exploitability-exchange-vex" target="_blank" rel="noopener noreferrer">CISA VEX guidance</a></li>
+            <li><span id="ref-cisa-vex" /><a href="https://www.cisa.gov/resources-tools/resources/minimum-requirements-vulnerability-exploitability-exchange-vex" target="_blank" rel="noopener noreferrer">CISA VEX Guidance</a></li>
             <li><span id="ref-cdx-vdr" /><a href="https://cyclonedx.org/capabilities/vdr/" target="_blank" rel="noopener noreferrer">CycloneDX VDR</a></li>
             <li><span id="ref-tea" /><a href="https://ecma-international.org/technical-committees/tc54/" target="_blank" rel="noopener noreferrer">Transparency Exchange API</a></li>
-            <li><span id="ref-cisa-minimum-elements-2026" /><a href="https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom" target="_blank" rel="noopener noreferrer">CISA minimum elements</a></li>
+            <li><span id="ref-cisa-minimum-elements-2026" /><a href="https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom" target="_blank" rel="noopener noreferrer">CISA Minimum Elements</a></li>
         </ul>
     </section>
 </div>
 
-## Practical guides
+</details>
 
-These resources cover creating, sharing, and using SBOMs.
+## Practical Guides
+
+Guidance on creating, sharing, and using SBOMs, alongside tools, examples, and research.
+
+<details class="references-section" open>
+<summary><span class="references-section-hide">Hide Section</span><span class="references-section-show">Show Section</span></summary>
 
 <div class="references-link-grid">
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/document.svg" alt="" width="32" height="32" />Guides and frameworks</h3>
+        <h3><img src="/brand/icons/document.svg" alt="" width="32" height="32" />Guides and Frameworks</h3>
         <p>Guidance on SBOM sharing, types, vulnerability response, and secure software development.</p>
         <ul class="references-resource-list">
             <li><a href="https://www.cisa.gov/sites/default/files/2024-05/SBOM%20Sharing%20Primer.pdf" target="_blank" rel="noopener noreferrer">CISA SBOM Sharing Primer</a></li>
@@ -103,24 +126,29 @@ These resources cover creating, sharing, and using SBOMs.
         </ul>
     </section>
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/tooling.svg" alt="" width="32" height="32" />Tools, examples, and research</h3>
+        <h3><img src="/brand/icons/tooling.svg" alt="" width="32" height="32" />Tools, Examples, and Research</h3>
         <p>Resources for evaluating SBOM tooling and understanding component identification.</p>
         <ul class="references-resource-list">
-            <li><span id="ref-cisa-tooling-taxonomy" /><a href="https://www.ntia.gov/sites/default/files/publications/ntia_sbom_tooling_taxonomy-2021mar30_0.pdf" target="_blank" rel="noopener noreferrer">NTIA tooling taxonomy</a></li>
-            <li><span id="ref-sbom-examples" /><a href="https://github.com/spdx/spdx-examples" target="_blank" rel="noopener noreferrer">SPDX examples</a></li>
-            <li><a href="https://github.com/CycloneDX/bom-examples" target="_blank" rel="noopener noreferrer">CycloneDX examples</a></li>
-            <li><span id="ref-component-identification-study" /><a href="https://arxiv.org/abs/2606.02442" target="_blank" rel="noopener noreferrer">Component identification study</a></li>
+            <li><span id="ref-cisa-tooling-taxonomy" /><a href="https://www.ntia.gov/sites/default/files/publications/ntia_sbom_tooling_taxonomy-2021mar30_0.pdf" target="_blank" rel="noopener noreferrer">NTIA Tooling Taxonomy</a></li>
+            <li><span id="ref-sbom-examples" /><a href="https://github.com/spdx/spdx-examples" target="_blank" rel="noopener noreferrer">SPDX Examples</a></li>
+            <li><a href="https://github.com/CycloneDX/bom-examples" target="_blank" rel="noopener noreferrer">CycloneDX Examples</a></li>
+            <li><span id="ref-component-identification-study" /><a href="https://arxiv.org/abs/2606.02442" target="_blank" rel="noopener noreferrer">Component Identification Study</a></li>
         </ul>
     </section>
 </div>
 
-## Trust and supply chain security
+</details>
 
-These resources cover software provenance, build integrity, and artifact verification.
+## Trust and Supply Chain Security
+
+Resources on software provenance, build integrity, and artifact verification.
+
+<details class="references-section" open>
+<summary><span class="references-section-hide">Hide Section</span><span class="references-section-show">Show Section</span></summary>
 
 <div class="references-link-grid">
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/trace.svg" alt="" width="32" height="32" />Build provenance and signing</h3>
+        <h3><img src="/brand/icons/trace.svg" alt="" width="32" height="32" />Build Provenance and Signing</h3>
         <p>These projects help describe build steps, establish provenance, and verify software artifacts.</p>
         <ul class="references-resource-list">
             <li><span id="ref-slsa" /><a href="https://slsa.dev/" target="_blank" rel="noopener noreferrer">SLSA</a></li>
@@ -129,7 +157,7 @@ These resources cover software provenance, build integrity, and artifact verific
         </ul>
     </section>
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/verify.svg" alt="" width="32" height="32" />SBOM analysis and attestations</h3>
+        <h3><img src="/brand/icons/verify.svg" alt="" width="32" height="32" />SBOM Analysis and Attestations</h3>
         <p>Tools and guidance for analyzing SBOMs and documenting claims about software.</p>
         <ul class="references-resource-list">
             <li><span id="ref-dep-track" /><a href="https://dependencytrack.org/" target="_blank" rel="noopener noreferrer">OWASP Dependency-Track</a></li>
@@ -139,50 +167,60 @@ These resources cover software provenance, build integrity, and artifact verific
     </section>
 </div>
 
-## Beyond software SBOMs
+</details>
 
-These resources cover inventories of hardware, cloud services, machine-learning models, and cryptographic assets.
+## Beyond Software SBOMs
+
+Inventories for hardware, cloud services, machine-learning models, and cryptographic assets.
+
+<details class="references-section" open>
+<summary><span class="references-section-hide">Hide Section</span><span class="references-section-show">Show Section</span></summary>
 
 <div class="references-link-grid">
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/supplier.svg" alt="" width="32" height="32" />Hardware, services, and AI</h3>
+        <h3><img src="/brand/icons/supplier.svg" alt="" width="32" height="32" />Hardware, Services, and AI</h3>
         <p>These BOMs describe hardware components, cloud services, and machine-learning models.</p>
         <ul class="references-resource-list">
-            <li><span id="ref-hbom" /><a href="https://www.cisa.gov/resources-tools/resources/hardware-bill-materials-hbom-framework-supply-chain-risk-management" target="_blank" rel="noopener noreferrer">CISA HBOM framework</a></li>
+            <li><span id="ref-hbom" /><a href="https://www.cisa.gov/resources-tools/resources/hardware-bill-materials-hbom-framework-supply-chain-risk-management" target="_blank" rel="noopener noreferrer">CISA HBOM Framework</a></li>
             <li><span id="ref-cdx-saas" /><a href="https://cyclonedx.org/capabilities/saasbom/" target="_blank" rel="noopener noreferrer">SaaSBOM</a></li>
             <li><span id="ref-cdx-aiml" /><a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener noreferrer">ML-BOM</a></li>
         </ul>
     </section>
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/key.svg" alt="" width="32" height="32" />Cryptographic inventory</h3>
+        <h3><img src="/brand/icons/key.svg" alt="" width="32" height="32" />Cryptographic Inventory</h3>
         <p>CBOM guidance and standards support cryptographic inventory and post-quantum migration.</p>
         <ul class="references-resource-list">
-            <li><span id="ref-cdx-cbom" /><a href="https://cyclonedx.org/capabilities/cbom/" target="_blank" rel="noopener noreferrer">CycloneDX CBOM guidance</a></li>
-            <li><span id="ref-nist-pqc" /><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">NIST post-quantum cryptography</a></li>
+            <li><span id="ref-cdx-cbom" /><a href="https://cyclonedx.org/capabilities/cbom/" target="_blank" rel="noopener noreferrer">CycloneDX CBOM Guidance</a></li>
+            <li><span id="ref-nist-pqc" /><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">NIST Post-Quantum Cryptography</a></li>
             <li><span id="ref-fips-140-3" /><a href="https://csrc.nist.gov/pubs/fips/140-3/final" target="_blank" rel="noopener noreferrer">NIST FIPS 140-3</a></li>
-            <li><span id="ref-nsa-pqc" /><a href="https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/" target="_blank" rel="noopener noreferrer">NSA resources</a></li>
+            <li><span id="ref-nsa-pqc" /><a href="https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/" target="_blank" rel="noopener noreferrer">NSA Resources</a></li>
         </ul>
     </section>
 </div>
 
-## Regulations and sector guidance
+</details>
 
-Regulations and guidance in several sectors include requirements related to SBOMs and software supply chains.
+## Regulations and Sector Guidance
+
+Regulations and sector guidance related to SBOMs and software supply chains.
+
+<details class="references-section" open>
+<summary><span class="references-section-hide">Hide Section</span><span class="references-section-show">Show Section</span></summary>
 
 <div class="references-link-grid">
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/government.svg" alt="" width="32" height="32" />Product and AI requirements</h3>
+        <h3><img src="/brand/icons/government.svg" alt="" width="32" height="32" />Product and AI Requirements</h3>
         <p>Regulations and guidance for digital products, medical devices, and AI systems.</p>
         <ul class="references-resource-list">
             <li><span id="ref-cra" /><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R2847" target="_blank" rel="noopener noreferrer">EU Cyber Resilience Act</a></li>
-            <li><span id="ref-fda-cyber" /><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions" target="_blank" rel="noopener noreferrer">FDA medical device cybersecurity guidance</a></li>
+            <li><span id="ref-fda-cyber" /><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-system-considerations-and-content-premarket-submissions" target="_blank" rel="noopener noreferrer">FDA Medical Device Cybersecurity Guidance</a></li>
             <li><span id="ref-nist-ai-rmf" /><a href="https://airc.nist.gov/Docs/1" target="_blank" rel="noopener noreferrer">NIST AI RMF</a></li>
             <li><span id="ref-nist-ai-600-1" /><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">NIST AI 600-1 Generative AI Profile</a></li>
             <li><span id="ref-eu-ai-act" /><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689" target="_blank" rel="noopener noreferrer">EU AI Act</a></li>
         </ul>
     </section>
     <section class="references-link-panel">
-        <h3><img src="/brand/icons/framework.svg" alt="" width="32" height="32" />Supply-chain and sector frameworks</h3>
+        <h3><img src="/brand/icons/framework.svg" alt="" width="32" height="32" />Supply-Chain and Sector Frameworks</h3>
         <p>Guidance and requirements for supplier risk, privacy, healthcare, payments, and cybersecurity.</p>
         <ul class="references-resource-list">
             <li><span id="ref-nist-800-161" /><a href="https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-161 Rev. 1 Update 1</a></li>
@@ -196,3 +234,5 @@ Regulations and guidance in several sectors include requirements related to SBOM
         </ul>
     </section>
 </div>
+
+</details>

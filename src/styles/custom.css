@@ -1050,6 +1050,66 @@ body[data-mobile-nav-expanded] {
   outline-offset: 2px;
 }
 
+.sl-markdown-content details.references-section {
+  margin-block: 0 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.sl-markdown-content details.references-section > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-inline-start: auto;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999px;
+  color: var(--sl-color-text-accent);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.sl-markdown-content details.references-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.references-section > summary::before {
+  content: "+";
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.references-section[open] > summary::before {
+  content: "\2212";
+}
+
+.references-section > summary .references-section-hide,
+.references-section[open] > summary .references-section-show {
+  display: none;
+}
+
+.references-section[open] > summary .references-section-hide {
+  display: inline;
+}
+
+.sl-markdown-content details.references-section[open] > summary {
+  margin-block-end: 1rem;
+}
+
+.sl-markdown-content details.references-section > summary:is(:hover, :focus-visible) {
+  border-color: var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+}
+
+.sl-markdown-content details.references-section > summary:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 2px;
+}
+
 .references-link-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -1087,6 +1147,11 @@ body[data-mobile-nav-expanded] {
   width: 1.75rem;
   height: 1.75rem;
   flex: 0 0 auto;
+}
+
+.references-section .brand-icon {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .references-link-panel p {
