@@ -340,11 +340,6 @@ mobile-starlight-toc a:hover { color: var(--link-hover); }
 .use-case-card:has(a[href$="/roles/producer"]) { --card-icon: url("/brand/icons/producer.svg"); --card-icon-display: block; }
 .use-case-card:has(a[href$="/roles/distributor"]) { --card-icon: url("/brand/icons/distributor.svg"); --card-icon-display: block; }
 .use-case-card:has(a[href$="/roles/consumer"]) { --card-icon: url("/brand/icons/consumer.svg"); --card-icon-display: block; }
-/* Producer steps */
-.use-case-card:has(a[href$="/producer/generation"]) { --card-icon: url("/brand/icons/producer.svg"); --card-icon-display: block; }
-.use-case-card:has(a[href$="/producer/enrichment"]) { --card-icon: url("/brand/icons/license.svg"); --card-icon-display: block; }
-.use-case-card:has(a[href$="/producer/sharing"]) { --card-icon: url("/brand/icons/distributor.svg"); --card-icon-display: block; }
-
 /* Starlight's <Card> (information cards on References, Tooling, and the role
    pages) gets the same tinted fill, colored rule, and colored heading as the
    link cards. Colors run in the same order as the home page cards. */
