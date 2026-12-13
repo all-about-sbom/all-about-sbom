@@ -40,12 +40,14 @@ jobs:
       - name: Check documentation links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
-          # FTC blocks automated requests, so skip all FTC domains.
+          # Automated checks are blocked or unreliable for FTC, FDA, and BSI domains.
           args: >-
             --verbose --no-progress --max-retries 5
             --root-dir "$(pwd)/dist"
             --index-files index.html
             --accept "100..=103,200..=299,403"
             --exclude 'https?://([a-zA-Z0-9-]+[.])*ftc[.]gov([/:?#]|$)'
+            --exclude 'https?://([a-zA-Z0-9-]+[.])*fda[.]gov([/:?#]|$)'
+            --exclude 'https?://([a-zA-Z0-9-]+[.])*bsi[.]bund[.]de([/:?#]|$)'
             "./dist/**/*.html"
           fail: true
