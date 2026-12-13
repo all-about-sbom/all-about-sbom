@@ -34,7 +34,9 @@
     "GUAC",
     "BOMs",
     "Rekor",
-    "PLSBOMs"
+    "PLSBOMs",
+    "Umsetzungsgesetz",
+    "Cybeats"
   ],
   "ignorePaths": [
     "node_modules/**",
