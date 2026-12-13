@@ -40,12 +40,12 @@ jobs:
       - name: Check documentation links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
-          # Some official sites block automated requests; FTC returns inconsistent 403/404 responses.
+          # FTC blocks automated requests, so skip all FTC domains.
           args: >-
             --verbose --no-progress --max-retries 5
             --root-dir "$(pwd)/dist"
             --index-files index.html
             --accept "100..=103,200..=299,403"
-            --exclude 'https://www\.ftc\.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-to-know'
+            --exclude 'https?://([a-zA-Z0-9-]+[.])*ftc[.]gov([/:?#]|$)'
             "./dist/**/*.html"
           fail: true
