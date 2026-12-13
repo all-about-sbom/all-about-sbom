@@ -5,13 +5,17 @@ description: "An overview of regulations, standards, and frameworks that shape S
 
 import { Aside } from '@astrojs/starlight/components';
 
-There is no single, general-purpose SBOM law. Requirements depend on the product, the organization's role in the supply chain, its sector, and the markets where it operates.
+There is no single, general-purpose SBOM law.
+Requirements depend on the product, the organization's role in the supply chain, its sector, and the markets where it operates.
 
 <Aside type="caution" title="Important disclaimer">
 This overview is for general information and education only. It is not legal, regulatory, compliance, or professional advice, and it may not be complete, current, or accurate. Requirements vary by jurisdiction, organization, product, and date. Check the official sources and consult qualified legal or compliance professionals before making compliance decisions.
 </Aside>
 
-The excerpts below are quoted from the linked documents. Some excerpts explicitly mention an SBOM; others concern related security or supply-chain duties and do not themselves create an SBOM-specific requirement. Ellipses indicate omitted text.
+The passages in the regulatory and framework tables are quoted from the linked documents.
+Ellipses mark omitted text.
+Some explicitly mention SBOMs, while others address related security or supply-chain duties without explicitly requiring an SBOM.
+Descriptions in the official-guidance section are summaries, not quotations.
 
 ## Sector-specific and market-facing U.S. rules
 
@@ -67,6 +71,21 @@ These frameworks and standards are not automatically laws. Their effect depends 
 | --- | --- |
 | [NIST Secure Software Development Framework (SSDF), SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final) | "Collect, safeguard, maintain, and share provenance data for all components of each software release (e.g., in a software bill of materials [SBOM])." — PS.3.2. |
 | [NIST Cybersecurity Framework (CSF) 2.0](https://csrc.nist.gov/Projects/cybersecurity-framework/Filters#/csf/filters) | "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties." — GV.SC-05.<br /><br /> "Contractually require suppliers to provide and maintain a current component inventory (e.g., software or hardware bill of materials) for critical products." — GV.SC-05, Example Implementation 7. |
+</div>
+
+## Official SBOM guidance
+
+These government publications provide technical or implementation guidance. They are not automatically legal requirements unless adopted by a law, regulation, procurement term, or contract.
+
+<div class="regulation-table">
+
+| Guidance | What it covers |
+| --- | --- |
+| [BSI Technical Guideline TR-03183-2: SBOM requirements](https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/TR-03183-2-SBOM-Anforderungen.html) | BSI's SBOM-specific technical guidance for software products. |
+| [CISA SBOM FAQ](https://www.cisa.gov/resources-tools/resources/sbom-faq) | U.S. government guidance on SBOM benefits, creation, sharing, and related practices. |
+| [G7 Cybersecurity Working Group, Software Bill of Materials (SBOM) for Artificial Intelligence - Minimum Elements (2026)](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/SBOM-for-AI_minimum-elements.html) | AI-specific guidance on the minimum elements to include in an SBOM for AI. |
+| [NTIA, The Minimum Elements for a Software Bill of Materials (2021)](https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom) | Foundational U.S. guidance describing minimum SBOM elements for software generally; it is complementary to, not replaced by, the 2026 AI-specific guidance. |
+
 </div>
 
 ## Contracts and market practices
