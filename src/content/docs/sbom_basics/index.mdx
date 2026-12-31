@@ -5,7 +5,7 @@ description: "Understand the fundamentals of Software Bills of Materials (SBOMs)
 
 import { Card, LinkButton, CardGrid, Aside, Steps } from '@astrojs/starlight/components';
 
-## What is an SBOM?
+## What Is an SBOM?
 
 Think of a Software Bill of Materials (SBOM) as a list of ingredients for a piece of software. Just like a recipe lists all the ingredients needed to bake a cake, an SBOM lists all the software components that make up an application. This helps producers, buyers, and operators understand what components are actually included in a product.
 
@@ -109,7 +109,7 @@ An SBOM is the concept of describing software components and their relationships
 </Aside>
 
 ### SPDX
-[**SPDX**](https://spdx.dev/) (Software Package Data Exchange) is an open standard from the Linux Foundation, standardized as [ISO/IEC 5962:2021](https://www.iso.org/standard/81870.html). Initially focused on license compliance, SPDX has expanded to cover security, provenance, and AI. Version 3.x introduced a modular profile architecture (Software, Security, Licensing, AI, Build, Dataset, and more) and shifted from a document-centric to an element-centric data model. 
+[**SPDX**](https://spdx.dev/) (Software Package Data Exchange) is an open standard from the Linux Foundation, standardized as [ISO/IEC 5962:2026](https://www.iso.org/standard/93810.html). Initially focused on license compliance, SPDX has expanded to cover security, provenance, and AI. Version 3.x introduced a modular profile architecture (Software, Security, Licensing, AI, Build, Dataset, and more) and shifted from a document-centric to an element-centric data model.
 
 SPDX 2 supports several flat-file serializations, including tag-value, JSON, and YAML, while SPDX 3 moves away from flat files toward linked information, using a more graph-oriented model that is designed for richer and more flexible exchange, utilizing file formats like JSON-LD.
 
@@ -179,7 +179,7 @@ These types of bills of materials can either be viewed separately or combined in
   More information
 </LinkButton>
 
-## How to get started with SBOMs
+## How to Get Started With SBOMs
 
 The term “SBOM” refers to a concept implemented primarily through the **CycloneDX** and **SPDX** standards.  
 SBOMs can be generated at different stages of the software development lifecycle, and the most useful form depends on your role and use case.
