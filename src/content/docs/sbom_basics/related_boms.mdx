@@ -13,7 +13,7 @@ A hardware bill of materials (HBOM) lists the physical and logical components of
 
 CISA published an [HBOM framework](https://www.cisa.gov/resources-tools/resources/hardware-bill-materials-hbom-framework-supply-chain-risk-management) in November 2023 covering data format and use cases for hardware component transparency. [OMB M-26-05](https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05.pdf) explicitly elevated hardware supply chain risk as a priority alongside software, reflecting the recognition that software SBOMs alone do not capture the full attack surface of modern systems. CycloneDX 1.4 and later support hardware component types natively, allowing HBOM and SBOM data to coexist in a single document or be linked across documents.
 
-### HBOM across roles
+### HBOM Across Roles
 
 **Producers** of hardware products — device manufacturers, OEMs, embedded systems vendors — are increasingly expected to provide HBOMs to enterprise and government customers. Organizations selling into U.S. federal procurement channels and into EU CRA-regulated markets should anticipate HBOM requests alongside or integrated with SBOMs.
 
@@ -29,7 +29,7 @@ A SaaSBOM describes the components and services that make up a SaaS platform —
 
 CycloneDX 1.4 introduced the `service` component type to support [SaaSBOM](https://cyclonedx.org/capabilities/saasbom/) use cases. SPDX 3.0's service profile covers similar ground. The concept is directly relevant to OMB M-26-05's provision that cloud service providers should be able to produce SBOM data describing the runtime production environment on request from federal customers.
 
-### SaaSBOM across roles
+### SaaSBOM Across Roles
 
 **SaaS producers** face a specific complexity: their service's component picture changes continuously, potentially with every deployment. SaaSBOM generation at the infrastructure level — capturing runtime service dependencies from IaC manifests, service mesh telemetry, or cloud provider APIs — is an emerging practice without fully mature tooling. Producers should begin with what is tractable: a documented inventory of third-party service dependencies and their security posture, updated at least quarterly.
 
@@ -45,7 +45,7 @@ An AI/ML-BOM captures the components that make up a machine learning system: the
 
 CycloneDX 1.5 and later support AI/ML component types, including `machineLearningModel` and related metadata fields, as described in its [ML-BOM guidance](https://cyclonedx.org/capabilities/mlbom/). NIST's [AI Risk Management Framework](https://airc.nist.gov/Docs/1) (AI RMF) and the companion NIST AI 600-1 (for generative AI) identify supply chain transparency as a risk management practice. The [EU AI Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689)'s transparency and conformity assessment obligations for high-risk AI systems will increasingly require documentation that resembles an AI/ML-BOM.
 
-### AI/ML-BOM across roles
+### AI/ML-BOM Across Roles
 
 **Producers** of AI-enabled products — whether building on foundation models from third parties, training custom models, or fine-tuning open weights models — should begin documenting model provenance, training data lineage, and inference-time dependencies now. This documentation is the foundation of any future AI/ML-BOM and is increasingly requested in enterprise procurement.
 
@@ -63,7 +63,7 @@ The primary driver for CBOM today is the post-quantum migration. NIST finalized 
 
 CycloneDX 1.6 added the `cryptoProperties` field to support CBOM natively, as described in its [CBOM guidance](https://cyclonedx.org/capabilities/cbom/). IBM has been a notable contributor to the CBOM specification and has tooling to generate CBOMs from codebases and containers.
 
-### CBOM across roles
+### CBOM Across Roles
 
 **Producers** should begin generating CBOMs for products in which cryptographic agility matters — network devices, security appliances, certificate management systems, devices with long deployed lifetimes, and any product operating in a regulated environment where cryptographic requirements are audited. The post-quantum migration timeline makes this urgent: products being deployed now will still be in service when quantum-capable adversaries arrive.
 
@@ -73,7 +73,7 @@ CycloneDX 1.6 added the `cryptoProperties` field to support CBOM natively, as de
 
 ---
 
-## Designing for the full BOM family
+## Designing for the Full BOM Family
 
 The software industry spent years building SBOM tooling that handles only software. Adding hardware, service, AI, and cryptographic components as afterthoughts has proved painful everywhere it has been attempted. The practical guidance for anyone designing or procuring an SBOM management system today is direct: **design the data model and the tooling stack to hold any BOM type alongside the others from the start.**
 
