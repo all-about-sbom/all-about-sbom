@@ -43,6 +43,10 @@ Before sharing it, check:
 Retain the original SBOM when converting or enriching it, and record what changed and where the information came from.
 This helps recipients distinguish the producer's original data from distributor changes.
 
+If your product bundles multiple upstream components, add a top-level component that describes your product and its relationship to the bundled components.
+
+Maintain an archive of all SBOMs you distribute, so you can trace which SBOM was distributed with which software release. This is essential for incident response and audit trails.
+
 <Aside type="tip" title="SBOM Extensions">
 SBOMs may be accompanied by additional information, including VEX statements about vulnerability status, CSAF security advisories, or attestations that provide evidence of integrity.
 Consider sharing these information alongside the SBOM.
